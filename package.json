@@ -1,0 +1,1 @@
+{"name":"agent-spend-guard","version":"1.0.0","type":"module","description":"Policy guardrails and tamper-evident audit log for AI agents that spend money","scripts":{"start":"node src/server.js","test":"node --test"},"optionalDependencies":{"@terminal3/t3n-sdk":"latest"},"license":"MIT"}

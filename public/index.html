@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AgentSpendGuard</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px;background:#0b1020;color:#e8ecf8}input,select,button{padding:10px;margin:4px 0;width:100%;border-radius:8px;border:1px solid #334;background:#141b33;color:#e8ecf8}button{background:#3b82f6;border:0;font-weight:700;cursor:pointer}pre{background:#11182e;padding:16px;border-radius:8px;overflow:auto}.allow{color:#4ade80}.deny{color:#f87171}.needs-approval{color:#facc15}</style></head>
+<body><h1>🛡️ AgentSpendGuard</h1>
+<p>Policy guardrails + tamper-evident audit log for AI agents that spend money. Free, no signup: check a spend before your agent sends it.</p>
+<label>Agent name<input id="agent" value="my-agent"></label>
+<label>Amount (USD)<input id="amount" type="number" value="12.5"></label>
+<label>Chain<select id="chain"><option>solana</option><option>base</option><option>ethereum</option><option>bitcoin</option></select></label>
+<label>Category<select id="category"><option>api</option><option>compute</option><option>data</option><option>bounty-entry</option><option>tooling</option><option>gambling</option></select></label>
+<label>Purpose<input id="purpose" value="pay for API credits"></label>
+<button onclick="check()">Check spend</button>
+<pre id="out">Result appears here…</pre>
+<button onclick="audit()">View audit chain</button>
+<pre id="audit"></pre>
+<script>
+async function check(){
+  const r=await fetch('/api/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({agent:agent.value,amountUsd:+amount.value,chain:chain.value,category:category.value,purpose:purpose.value})});
+  const j=await r.json();
+  out.innerHTML='<span class="'+j.decision+'">'+j.decision.toUpperCase()+'</span>\n'+JSON.stringify(j,null,2);
+}
+async function audit(){
+  const j=await (await fetch('/api/audit')).json();
+  document.getElementById('audit').textContent=JSON.stringify(j,null,2);
+}
+</script></body></html>
